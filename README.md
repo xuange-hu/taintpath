@@ -1,5 +1,9 @@
 # taintpath
 
+[![ci](https://github.com/xuange-hu/taintpath/actions/workflows/ci.yml/badge.svg)](https://github.com/xuange-hu/taintpath/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 > **数据流安全分析** · 零依赖 · 证据式输出 · 两种格式同一结论
 
 ## 定位（一句话）
@@ -7,6 +11,17 @@
 
 ## 市场痛点
 污点分析工具要么太重（ needing compiler）要么只给结论不给路径，审计无法复核。
+
+## 安装
+
+```bash
+git clone https://github.com/xuange-hu/taintpath
+cd taintpath
+pip install -e .
+taintpath --help
+```
+
+装完就有 `taintpath` 命令；也可以不装，直接 `python -m taintpath`。PyPI 上还没有发布，`pip install taintpath` 目前会 404；要钉版本就用 `pip install "taintpath @ git+https://github.com/xuange-hu/taintpath@v1"`。
 
 ## 三步跑通
 
@@ -45,3 +60,15 @@ PYTHONPATH=src python -m pytest -q -o addopts=
 
 ## 许可
 MIT · xuange-hu
+
+## 同一支工具箱
+
+单点工具各自好用，合起来才是流程：[seclint](https://github.com/xuange-hu/seclint)
+按文件名把配置分派给十个审计器，把各自的 SARIF 归并成一份报告，并标出「两个不共享代码的引擎在同一行上都反对」的那几行。
+
+其余工具：`entropy-lens`、`jwt-forensics`、`gitscrub`、`constant-time-audit`、
+`blast-radius`、`attest-chain`、`policy-ce-engine`、`prompt-inject-lint` / `mnemovet`、
+`sbom-poison-diff`、`pqscope`、`ctwatch`、`bpfwarden`、`workflowlint`、`rbacforge`、
+`rustfence`、`taintpath`。
+
+全库索引在 [@xuange-hu](https://github.com/xuange-hu)。
