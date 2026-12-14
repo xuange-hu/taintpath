@@ -1,0 +1,7 @@
+# DSL 语句类型
+ops:
+  - SOURCE
+  - ASSIGN
+  - SANITIZE
+  - SINK
+critical_sinks: [exec, eval, shell]
