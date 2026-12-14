@@ -30,7 +30,21 @@ cd taintpath
 python -m taintpath demo --dir demo-out --format text
 ```
 
-真实输出要点：路径 L1 SOURCE req ← L2 ASSIGN name ← L3 ASSIGN cmd ← L4 SINK exec；SANITIZE 后不再报
+真实输出（本机实跑）：
+
+```text
+taintpath report
+  statements : 6
+  findings   : 1
+  [critical] TP001 cmd -> exec (source=user)
+             L2: SOURCE req<-user
+             L3: ASSIGN name<-req
+             L4: ASSIGN cmd<-name
+             L5: SINK cmd->exec
+  note: paths are from the declared DSL only; each hop cites its statement line
+```
+
+每一跳都带自己的行号，所以「为什么判定这条路径污点可达」是可以逐行复核的；在链上加一条 `SANITIZE`，这条路径立刻不再报。
 
 不传 `--format` 默认 text；传 `--format json` 得到结构化结果，两种格式**共用同一 Report**，结论一致。
 `--fail-on` 可设门禁（默认 none，不拦截）；有发现时按严重级返回 exit 1。
